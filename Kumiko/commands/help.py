@@ -18,6 +18,9 @@ Kumiko_commands = [
 @bot.command()
 async def help(ctx:commands.Context, cmd:str=None) -> None:
     '''
+    Usage
+        help cmd
+
     If cmd is not provided, sends a list of all commands with a short description.
     If cmd is provided, sends a detailed description of how to use the command.
     '''

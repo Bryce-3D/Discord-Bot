@@ -24,7 +24,7 @@ class HelpMetadata:
 
         if self.examples:
             lines.append('')
-            lines.append('Sample usages:')
+            lines.append('Sample usage(s):')
             for sample in self.examples:
                 lines.append(f'> `{sample}`')
 

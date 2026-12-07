@@ -326,7 +326,7 @@ class Lobbies:
 @bot.command()
 async def tictactoe(ctx:commands.Context, cmd:str, *args:str) -> None:
     '''
-    Main command to drive the logic of %tictactoe
+    Main command to drive the logic of tictactoe
 
     If more arguments are provided than necessary, then the extra 
     arguments are simply ignored.
@@ -345,31 +345,31 @@ async def tictactoe(ctx:commands.Context, cmd:str, *args:str) -> None:
     user:DiscordUser = ctx.author
     channel:DiscordChannel = ctx.channel
     
-    #Usage: `%tictactoe join`
+    #Usage: `tictactoe join`
     if cmd == 'join':
         msg = Lobbies.join(channel, user)
         await ctx.send(msg)
         return
 
-    #Usage: `%tictactoe leave`
+    #Usage: `tictactoe leave`
     elif cmd == 'leave':
         msg = Lobbies.leave(channel, user)
         await ctx.send(msg)
         return
 
-    #Usage: `%tictactoe swap`
+    #Usage: `tictactoe swap`
     elif cmd == 'swap':
         msg = Lobbies.swap(channel, user)
         await ctx.send(msg)
         return
 
-    #Usage: `%tictactoe start`
+    #Usage: `tictactoe start`
     elif cmd == 'start':
         msg = Lobbies.start(channel, user)
         await ctx.send(msg)
         return
 
-    #Usage: `%tictactoe place row col`
+    #Usage: `tictactoe place row col`
     elif cmd == 'place':
         #Lacking arguments
         if len(args) < 2:
@@ -386,7 +386,7 @@ async def tictactoe(ctx:commands.Context, cmd:str, *args:str) -> None:
         await ctx.send(msg)
         return
 
-    #Usage: `%tictactoe view`
+    #Usage: `tictactoe view`
     elif cmd == 'view':
         msg = Lobbies.view(channel)
         await ctx.send(msg)

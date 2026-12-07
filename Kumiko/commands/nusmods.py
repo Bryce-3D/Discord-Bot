@@ -3,7 +3,7 @@ from datetime import datetime as dt
 from discord.ext import commands
 from requests import get as get_url
 
-from Kumiko.bot_config import bot
+from Kumiko.bot_config import bot, command_prefix
 
 
 
@@ -12,7 +12,7 @@ async def nusmods(ctx:commands.Context, mod_code:str=None,
                   AY:str=None) -> None:
     '''
     Usage
-        %nusmods mod_code AY
+        nusmods mod_code AY
     
     Sends information about the given module in the given AY.
     AY defaults to the current AY if it is not provided.
@@ -31,10 +31,10 @@ async def nusmods(ctx:commands.Context, mod_code:str=None,
         '''Appends a sample usage of this command to a string `s`'''
         s += '\n'
         s += 'Command Usage:\n'
-        s += '`%nusmods mod_code AY`\n'
+        s += f'`{command_prefix}nusmods mod_code AY`\n'
         s += 'Examples:\n'
-        s += '`%nusmods LAJ1201`\n'
-        s += '`%nusmods CS2040S 2021-2022`\n'
+        s += f'`{command_prefix}nusmods LAJ1201`\n'
+        s += f'`{command_prefix}nusmods CS2040S 2021-2022`\n'
         s += '*If the AY is not provided, the current AY is used by default'
         return s
     
@@ -130,7 +130,7 @@ async def nusmods(ctx:commands.Context, mod_code:str=None,
     if AY !=None and not is_valid_ay(AY):
         s  = 'Invalid `AY` format, pls type as'
         s += '`XXXX-YYYY` where `YYYY = XXXX+1`.\n'
-        s += 'Use `%nusmods` for some sample usages.'
+        s += f'Use `{command_prefix}nusmods` for some sample usages.'
         await ctx.send(s)
         return
 

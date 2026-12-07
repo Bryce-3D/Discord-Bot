@@ -326,7 +326,7 @@ class Lobbies:
 @bot.command()
 async def tictactoe(ctx:commands.Context, cmd:str, *args:str) -> None:
     '''
-    Main command to drive the logic of %tictactoe
+    Main command to drive the logic of tictactoe
 
     If more arguments are provided than necessary, then the extra 
     arguments are simply ignored.

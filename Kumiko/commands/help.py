@@ -1,7 +1,7 @@
 import discord
 from discord.ext import commands
 
-from Kumiko.bot_config import bot
+from Kumiko.bot_config import bot, command_prefix
 
 Kumiko_commands = [
     'choose',
@@ -18,17 +18,12 @@ Kumiko_commands = [
 @bot.command()
 async def help(ctx:commands.Context, cmd:str=None) -> None:
     '''
-    Usage
-        %help cmd
-    
     If cmd is not provided, sends a list of all commands with a short description.
-    If cmd is provided, sends a detailed description of how to use %cmd
+    If cmd is provided, sends a detailed description of how to use the command.
     '''
-
-    # TODO: Make the prefix % not hardcoded and import from bot_config.py instead
     if cmd == None:
-        s  = 'Hi! My prefix is `%`\n'
-        s += 'Use `%help cmd` for more detailed information on a specific command'
+        s  = f'Hi! My prefix is `{command_prefix}`\n'
+        s += f'Use `{command_prefix}help cmd` for more detailed information on a specific command'
         emb = discord.Embed(
             title = '**Help**',
             description = s,
@@ -36,15 +31,15 @@ async def help(ctx:commands.Context, cmd:str=None) -> None:
         )
 
         # TODO: Make these imported from their respective command instead of stored here
-        s  = '> `%choose` - Choose an option from a given list of items\n'
-        s += '> `%help` - Used to display info about commands\n'
-        s += '> `%imo` - Used to send the link to a country\'s IMO page\n'
-        s += '> `%lemon` - Spams a lemon wave\n'
-        s += '> `%nusmods` - Used to look up information on modules in NUS through the NUSMods API\n'
-        s += '> `%pekopeko` - Generates a random string of Pekora\'s laugh\n'
-        s += '> `%poll` - Sends a poll in the form of a message\n'
-        s += '> `%spam` - Spams the chat\n'
-        s += '> `%suipiss` - Sends a link to a youtube video about suipiss'
+        s  = f'> `{command_prefix}choose` - Choose an option from a given list of items\n'
+        s += f'> `{command_prefix}help` - Used to display info about commands\n'
+        s += f'> `{command_prefix}imo` - Used to send the link to a country\'s IMO page\n'
+        s += f'> `{command_prefix}lemon` - Spams a lemon wave\n'
+        s += f'> `{command_prefix}nusmods` - Used to look up information on modules in NUS through the NUSMods API\n'
+        s += f'> `{command_prefix}pekopeko` - Generates a random string of Pekora\'s laugh\n'
+        s += f'> `{command_prefix}poll` - Sends a poll in the form of a message\n'
+        s += f'> `{command_prefix}spam` - Spams the chat\n'
+        s += f'> `{command_prefix}suipiss` - Sends a link to a youtube video about suipiss'
         emb.add_field(
             name   = '__Commands__', 
             value  = s,
@@ -57,5 +52,4 @@ async def help(ctx:commands.Context, cmd:str=None) -> None:
         await ctx.send(f'I don\'t have any command called `{cmd}`')
         return
     
-    # TODO: Change this so you do %lemon help instead of %help lemon
     await ctx.send('TODO')

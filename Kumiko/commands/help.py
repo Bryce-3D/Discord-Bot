@@ -31,7 +31,7 @@ class HelpMetadata:
         if self.subcommands:
             lines.append('')
             lines.append('**Subcommands**')
-            for subcmd, docstr in self.subcommands:
+            for subcmd, docstr in self.subcommands.items():
                 lines.append(f'> {subcmd} - {docstr}')
 
         return '\n'.join(lines)

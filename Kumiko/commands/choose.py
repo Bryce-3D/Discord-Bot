@@ -2,7 +2,7 @@ import random
 from discord.ext import commands
 
 from Kumiko.bot_config import bot, command_prefix
-from Kumiko.commands.help import HelpMetadata
+from Kumiko.commands.metadata import HelpMetadata
 
 
 

@@ -1,7 +1,9 @@
 import discord
 from discord.ext import commands
-
 from Kumiko.bot_config import bot, command_prefix
+from Kumiko.commands.metadata import HelpMetadata
+
+
 
 Kumiko_commands = [
     'choose',
